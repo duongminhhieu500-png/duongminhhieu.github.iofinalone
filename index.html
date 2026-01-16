@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Graduation Invitation</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #1a2f5a, #050b1c);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Stars */
+    .stars {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(#ffffff 1px, transparent 1px);
+      background-size: 80px 80px;
+      opacity: 0.35;
+      animation: starMove 80s linear infinite;
+    }
+
+    @keyframes starMove {
+      from { background-position: 0 0; }
+      to { background-position: 800px 800px; }
+    }
+
+    /* Moon */
+    .moon {
+      position: absolute;
+      top: 40px;
+      right: 80px;
+      width: 170px;
+      height: 170px;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #dddddd);
+      border-radius: 50%;
+      box-shadow: 0 0 90px rgba(255,255,255,0.8);
+    }
+
+    /* Ocean */
+    .ocean {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 42%;
+      background: linear-gradient(to top, #07265c, #0a3d8f);
+      overflow: hidden;
+    }
+
+    .wave {
+      position: absolute;
+      bottom: 0;
+      width: 200%;
+      height: 120px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+      animation: waveMove 12s linear infinite;
+    }
+
+    .wave:nth-child(2) {
+      height: 160px;
+      opacity: 0.07;
+      animation-duration: 16s;
+      bottom: 20px;
+    }
+
+    .wave:nth-child(3) {
+      height: 200px;
+      opacity: 0.06;
+      animation-duration: 20s;
+      bottom: 40px;
+    }
+
+    @keyframes waveMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Card */
+    .card {
+      position: relative;
+      z-index: 10;
+      width: 430px;
+      padding: 42px 32px 36px;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(22px);
+      border-radius: 28px;
+      box-shadow: 0 35px 90px rgba(0,0,0,0.6);
+      text-align: center;
+      color: #ffffff;
+      animation: floatCard 6s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .cap {
+      position: absolute;
+      top: -24px;
+      right: -24px;
+      width: 58px;
+      transform: rotate(15deg);
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
+    }
+
+    .title {
+      letter-spacing: 4px;
+      font-size: 16px;
+      color: #ffe08a;
+      margin-bottom: 12px;
+      text-shadow: 0 0 8px rgba(255,220,120,0.6);
+    }
+
+    .name {
+      font-size: 42px;
+      font-weight: 700;
+      margin: 6px 0 14px;
+      color: #ffffff;
+      text-shadow:
+        0 0 12px rgba(255,255,255,0.8),
+        0 0 24px rgba(255,215,150,0.5);
+    }
+
+    .info {
+      font-size: 16px;
+      margin-top: 10px;
+      color: #f0f5ff;
+    }
+
+    .info span {
+      display: block;
+      margin: 8px 0;
+      text-shadow: 0 0 6px rgba(255,255,255,0.4);
+    }
+
+    .button {
+      margin-top: 28px;
+      display: inline-block;
+      padding: 15px 34px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffd27a, #ff9f43);
+      color: #1a1a1a;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      box-shadow: 0 14px 35px rgba(255,170,60,0.7);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    .button:hover {
+      transform: translateY(-4px) scale(1.07);
+      box-shadow: 0 20px 45px rgba(255,170,60,0.9);
+    }
+
+    /* Shooting stars */
+    .shooting-star {
+      position: absolute;
+      width: 2px;
+      height: 120px;
+      background: linear-gradient(180deg, rgba(255,255,255,1), rgba(255,255,255,0));
+      opacity: 0.9;
+      animation: shoot 3s linear infinite;
+    }
+
+    .shooting-star:nth-child(1) {
+      top: 60px;
+      left: 30%;
+      animation-delay: 0s;
+    }
+
+    .shooting-star:nth-child(2) {
+      top: 140px;
+      left: 70%;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes shoot {
+      from { transform: translateY(0) translateX(0); opacity: 1; }
+      to { transform: translateY(350px) translateX(-220px); opacity: 0; }
+    }
+
+    /* Fireflies */
+    .firefly {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: #fffacd;
+      border-radius: 50%;
+      box-shadow: 0 0 14px rgba(255,255,200,0.9);
+      animation: floatFirefly 6s ease-in-out infinite;
+      opacity: 0.9;
+    }
+
+    .firefly:nth-child(1) { left: 20%; bottom: 90px; animation-delay: 0s; }
+    .firefly:nth-child(2) { left: 40%; bottom: 130px; animation-delay: 1s; }
+    .firefly:nth-child(3) { left: 60%; bottom: 100px; animation-delay: 2s; }
+    .firefly:nth-child(4) { left: 80%; bottom: 140px; animation-delay: 3s; }
+
+    @keyframes floatFirefly {
+      0%,100% { transform: translateY(0); opacity: 0.6; }
+      50% { transform: translateY(-25px); opacity: 1; }
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: rgba(30,45,85,0.95);
+      backdrop-filter: blur(14px);
+      padding: 32px;
+      border-radius: 22px;
+      width: 360px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.7);
+      animation: popIn 0.4s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-box h2 {
+      margin-bottom: 16px;
+      color: #ffe08a;
+      text-shadow: 0 0 10px rgba(255,220,120,0.7);
+    }
+
+    .modal-box input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      margin: 14px 0 18px;
+      font-size: 15px;
+      box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+    }
+
+    .modal-box button {
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ffd27a, #ff9f43);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(255,170,60,0.7);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-box button:hover {
+      transform: scale(1.07);
+    }
+
+    .success {
+      color: #8affc1;
+      margin-top: 14px;
+      font-size: 15px;
+      display: none;
+      text-shadow: 0 0 8px rgba(138,255,193,0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="moon"></div>
+
+  <div class="shooting-star"></div>
+  <div class="shooting-star"></div>
+
+  <div class="firefly"></div>
+  <div class="firefly"></div>
+  <div class="firefly"></div>
+  <div class="firefly"></div>
+
+  <div class="card">
+    <img class="cap" src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png" alt="Graduation Cap" />
+    <div class="title">GRADUATION</div>
+    <div class="name">DƯƠNG MINH HIẾU</div>
+    <div class="info">
+      <span>⏰ 10:00 – 08.02.2026</span>
+      <span>📍 Lễ tốt nghiệp – Trường THCS Xuân Hòa</span>
+    </div>
+    <button class="button" onclick="openModal()">XÁC NHẬN THAM DỰ</button>
+  </div>
+
+  <div class="ocean">
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <h2>Xác nhận tham dự</h2>
+      <p>Vui lòng nhập tên của bạn:</p>
+      <input type="text" id="guestName" placeholder="Nhập tên người tham dự..." />
+      <button onclick="confirmAttendance()">Xác nhận</button>
+      <div class="success" id="successMsg">🎉 Đã xác nhận! Hẹn gặp bạn tại lễ tốt nghiệp.</div>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById("modal").classList.add("active");
+      document.getElementById("guestName").value = "";
+      document.getElementById("successMsg").style.display = "none";
+    }
+
+    function confirmAttendance() {
+      const name = document.getElementById("guestName").value.trim();
+      if (name === "") {
+        alert("Vui lòng nhập tên của bạn!");
+        return;
+      }
+      document.getElementById("successMsg").style.display = "block";
+      setTimeout(() => {
+        document.getElementById("modal").classList.remove("active");
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
